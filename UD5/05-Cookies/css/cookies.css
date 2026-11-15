@@ -1,0 +1,81 @@
+/* Estilos propios de la práctica: no modifican las demás unidades. */
+:root {
+  color-scheme: light;
+  --fondo-inicio: #0b3d42;
+  --fondo-fin: #1f7a6c;
+  --papel: #0e4d55;
+  --texto: #ffffff;
+  --suave: #c8d9d9;
+  --acento: #c8f7ed;
+  --azul: #1f53c5;
+  --borde: rgb(255 255 255 / 25%);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: linear-gradient(to right, var(--fondo-inicio), var(--fondo-fin)); color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+button, input { font: inherit; }
+.cabecera { max-width: 1180px; margin: auto; padding: 26px 32px; border-bottom: 1px solid var(--borde); }
+.cabecera h1 { font-size: clamp(2.25rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -.055em; margin: 0 0 8px; font-weight: 750; }
+.marca { color: var(--texto); text-decoration: none; }
+.cabecera p { margin: 0; color: var(--suave); font-size: 1rem; }
+.cabecera .hashtag { margin: 14px 0 0; color: var(--acento); font-size: .9rem; font-weight: 700; }
+.contenedor { max-width: 1120px; margin: auto; padding: 50px 32px 24px; }
+.etiqueta { font-size: .68rem; font-weight: 800; letter-spacing: .13em; margin: 0 0 10px; color: var(--acento); }
+/* Dos columnas en escritorio; debajo se apilan para no estrechar el formulario. */
+.laboratorio { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.tarjeta { background: var(--papel); border: 1px solid var(--borde); border-radius: 18px; padding: 28px; }
+.editor { box-shadow: 0 8px 28px rgb(0 0 0 / 16%); }
+.titulo-tarjeta { display: flex; gap: 14px; align-items: center; }
+.titulo-tarjeta .etiqueta { margin-bottom: 2px; }
+.numero { display: grid; place-items: center; background: rgb(255 255 255 / 12%); border: 1px solid var(--borde); border-radius: 12px; width: 46px; height: 46px; flex-shrink: 0; font-weight: 700; font-size: .85rem; color: var(--acento); }
+h2 { font-size: 1.4rem; line-height: 1.2; margin: 0; letter-spacing: -.035em; }
+.descripcion { color: var(--suave); font-size: .88rem; margin: 22px 0; }
+label { display: flex; justify-content: space-between; gap: 8px; margin: 22px 0 8px; font-size: .88rem; font-weight: 650; }
+label span { font-size: .72rem; color: var(--suave); font-weight: 400; }
+input { width: 100%; min-width: 0; padding: 12px 14px; border: 1px solid #0b0707; border-radius: 9px; color: #102b30; background: #97a0a9; }
+input::placeholder { color: #46565d; }
+input:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+small { display: block; margin-top: 7px; font-size: .72rem; color: var(--suave); }
+.boton { min-height: 46px; padding: 10px 14px; border: 1px solid transparent; border-radius: 9px; font-weight: 650; font-size: .83rem; cursor: pointer; transition: background .15s; }
+.principal { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 26px; color: white; background: var(--azul); }
+.principal:hover { background: #0056d2; }
+.principal span { font-size: 1.1rem; }
+.acciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.secundario { background: rgb(255 255 255 / 8%); color: var(--texto); border-color: var(--borde); }
+.secundario:hover { background: var(--azul); }
+.peligro { background: #cc340e; color: white; border-color: #cc340e; }
+.peligro:hover { background: #a92b0b; }
+/* El foco visible permite recorrer la práctica usando solo el teclado. */
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.resultado { margin-top: 26px; background: rgb(0 0 0 / 12%); border: 1px solid var(--borde); border-radius: 11px; padding: 16px; }
+.resultado-cabecera { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+h3 { font-size: .8rem; margin: 0; }
+.resultado-cabecera span { font-family: monospace; font-size: .68rem; color: var(--suave); }
+#capa { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; }
+.guia { display: grid; gap: 18px; }
+.concepto { background: #12616b; border-color: var(--borde); }
+.concepto h2 { font-size: 1.9rem; }
+.concepto p:not(.etiqueta) { color: var(--suave); font-size: .85rem; }
+.ejemplo { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+.ejemplo code { padding: 8px 12px; background: rgb(255 255 255 / 12%); border-radius: 7px; font-size: .88rem; }
+.detalle { border-top: 1px solid var(--borde); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; font-size: .73rem; }
+.reto h2 { font-size: 1.18rem; }
+ol { padding-left: 22px; margin: 18px 0 0; color: var(--suave); font-size: .84rem; }
+li { padding-left: 5px; margin: 10px 0; }
+li::marker { color: var(--acento); font-weight: 700; }
+.nota { padding: 4px 16px; border-left: 3px solid var(--acento); font-size: .8rem; color: var(--suave); }
+.nota strong { color: var(--texto); }
+.nota p { margin: 6px 0 0; }
+footer { margin-top: 30px; padding: 20px 0; border-top: 1px solid var(--borde); color: var(--suave); font-size: .73rem; max-width: 800px; }
+
+@media (max-width: 760px) {
+  .cabecera { padding: 20px; }
+  .contenedor { padding: 32px 20px 16px; }
+  .laboratorio { grid-template-columns: minmax(0, 1fr); }
+  .tarjeta { padding: 22px; }
+}
+@media (max-width: 380px) {
+  .acciones { grid-template-columns: 1fr; }
+  .tarjeta { padding: 18px; }
+}

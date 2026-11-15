@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UD5 · Laboratorio de localStorage</title>
+    <link rel="stylesheet" href="../05-Cookies/css/cookies.css" />
+    
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1><a class="marca" href="./index.html">DWEC 26-27</a></h1>
+      <p>UD5.-Interacción con el usuario. Eventos y formularios</p>
+      <h2 class="hashtag">06-LocalStorage. Manejo de localStorage</h2>
+    </header>
+
+    <main class="contenedor">
+      <div class="laboratorio">
+        <section class="tarjeta editor" aria-labelledby="titulo-editor">
+          <div class="titulo-tarjeta"><span class="numero">01</span><div><p class="etiqueta">MANOS AL CÓDIGO</p><h2 id="titulo-editor">Tu primer dato</h2></div></div>
+          <p class="descripcion">Elige una clave y un valor. Si la clave ya existe, se actualizará.</p>
+          <form id="formulario">
+            <label for="clave">Clave <span>Obligatoria</span></label>
+            <input type="text" name="clave" id="clave" placeholder="idioma" aria-describedby="ayuda-clave" autocomplete="off" />
+            <small id="ayuda-clave">Las claves distinguen mayúsculas y minúsculas.</small>
+
+            <label for="valor">Valor <span>Opcional</span></label>
+            <input type="text" name="valor" id="valor" placeholder="español" aria-describedby="ayuda-valor" autocomplete="off" />
+            <small id="ayuda-valor">Puedes guardar texto o dejar el valor vacío.</small>
+
+            <button type="submit" class="boton principal" id="crear">Crear o actualizar <span aria-hidden="true">↗</span></button>
+            <div class="acciones">
+              <button type="button" class="boton secundario" id="buscar">Buscar</button>
+              <button type="button" class="boton secundario" id="listar">Listar todas</button>
+              <button type="button" class="boton peligro" id="eliminar">Eliminar</button>
+            </div>
+          </form>
+          <section class="resultado" aria-labelledby="titulo-resultado">
+            <div class="resultado-cabecera"><h3 id="titulo-resultado">Resultado</h3><span>localStorage</span></div>
+            <div id="capa" role="status" aria-live="polite" aria-atomic="true">Todo listo. Crea un dato o consulta los que ya existen.</div>
+          </section>
+        </section>
+
+        <aside class="guia" aria-label="Información de la práctica">
+          <div class="nota"><strong>Ten en cuenta</strong><p>localStorage conserva los datos para este sitio. El cifrado de esta práctica es solo didáctico: la clave está en el JavaScript y no protege información sensible.</p></div>
+        </aside>
+      </div>
+      <footer>No guardes contraseñas ni datos sensibles. Usa Live Server para que el navegador asocie los datos a un origen estable.</footer>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" defer></script>
+      <script src="./js/app.js" defer></script>
+      <noscript>Activa JavaScript para utilizar este laboratorio.</noscript>
+    </main>
+  </body>
+</html>

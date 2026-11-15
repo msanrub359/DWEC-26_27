@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UD5 · Laboratorio de cookies</title>
+    <link rel="stylesheet" href="./css/cookies.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1><a class="marca" href="./index.html">DWEC 26-27</a></h1>
+      <p>UD5.-Interacción con el usuario. Eventos y formularios</p>
+      <h2 class="hashtag">05-Cookies. Manejo de cookies</h2>
+    </header>
+
+    <main class="contenedor">
+      <div class="laboratorio">
+        <section class="tarjeta editor" aria-labelledby="titulo-editor">
+          <div class="titulo-tarjeta">
+            <span class="numero">01</span>
+            <div>
+              <p class="etiqueta">MANOS AL CÓDIGO</p>
+              <h2 id="titulo-editor">Tu primera cookie</h2>
+            </div>
+          </div>
+          <p class="descripcion">
+            Elige un nombre y un valor. Si la cookie ya existe, actualizarás su
+            contenido.
+          </p>
+          <form id="formulario">
+            <!-- Las etiquetas permanecen visibles cuando escribimos. -->
+            <label for="clave">Nombre <span>Obligatorio</span></label>
+            <input
+              type="text"
+              name="clave"
+              id="clave"
+              placeholder="idioma"
+              aria-describedby="ayuda-clave"
+              autocomplete="off"
+            />
+            <small id="ayuda-clave"
+              >Distingue mayúsculas: idioma e Idioma son nombres
+              diferentes.</small
+            >
+
+            <label for="valor">Valor <span>Opcional</span></label>
+            <input
+              type="text"
+              name="valor"
+              id="valor"
+              placeholder="español"
+              aria-describedby="ayuda-valor"
+              autocomplete="off"
+            />
+            <small id="ayuda-valor"
+              >Puede contener espacios, tildes o estar vacío.</small
+            >
+
+            <button type="submit" class="boton principal" id="crear">
+              Crear o actualizar <span aria-hidden="true">↗</span>
+            </button>
+            <div class="acciones">
+              <button type="button" class="boton secundario" id="buscar">
+                Buscar
+              </button>
+              <button type="button" class="boton secundario" id="listar">
+                Listar todas
+              </button>
+              <button type="button" class="boton peligro" id="eliminar">
+                Eliminar
+              </button>
+            </div>
+          </form>
+          <section class="resultado" aria-labelledby="titulo-resultado">
+            <div class="resultado-cabecera">
+              <h3 id="titulo-resultado">Resultado</h3>
+              <span>document.cookie</span>
+            </div>
+            <!-- textContent y pre-wrap muestran texto seguro y conservan los saltos. -->
+            <div id="capa" role="status" aria-live="polite" aria-atomic="true">
+              Todo listo. Crea una cookie o consulta las que ya existen.
+            </div>
+          </section>
+        </section>
+
+        <aside class="guia" aria-label="Guía de la práctica">
+          <div class="nota">
+            <strong>Antes de empezar</strong>
+            <p>
+              Abre la página con Live Server o un servidor HTTP/HTTPS. Las
+              cookies no funcionan de forma fiable con <code>file://</code>.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <footer>
+        Solo datos de prueba, nunca contraseñas. El listado muestra las cookies
+        accesibles desde esta página; JavaScript no puede leer las cookies
+        HttpOnly.
+      </footer>
+      <!-- defer espera a que se haya leído el HTML antes de ejecutar el código. -->
+      <script src="./js/app.js" defer></script>
+      <noscript>Activa JavaScript para utilizar este laboratorio.</noscript>
+    </main>
+  </body>
+</html>

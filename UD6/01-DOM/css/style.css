@@ -1,0 +1,187 @@
+ /* ---------- Variables ---------- */
+:root {
+  --ink: #1f1b2d;
+  --ink-soft: #5b5670;
+  --paper: #f4f2f7;
+  --surface: #ffffff;
+  --line: #ddd8e8;
+  --plum: #7a2e64;
+  --plum-dark: #5e2250;
+  --plum-tint: #f3e6ef;
+  --danger: #b4233a;
+  --danger-tint: #fbeaed;
+  --neutral: #3d4a63;
+  --mark: #fdf0c8;
+  --mark-line: #d9a400;
+  --radius: 10px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 2rem;
+  max-width: 76rem;
+  margin-inline: auto;
+  font-family: var(--font);
+  line-height: 1.6;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4 { margin: 0 0 .5rem; line-height: 1.25; }
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: .95rem; }
+
+p { margin: 0 0 1rem; }
+ul { margin: 0; padding-left: 1.25rem; }
+li + li { margin-top: .25rem; }
+
+code {
+  font-family: var(--mono);
+  font-size: .88em;
+  background: var(--plum-tint);
+  color: var(--plum-dark);
+  padding: .1rem .35rem;
+  border-radius: 4px;
+}
+
+.meta { color: var(--ink-soft); font-size: .95rem; }
+
+/* ---------- Bloques de la página ---------- */
+header, aside, footer, article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+header {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+header .meta { color: #ecd8e6; margin: 0; }
+
+footer { margin-top: 1.5rem; padding-block: 1rem; color: var(--ink-soft); }
+footer p { margin: 0; }
+
+/* main solo organiza la rejilla; no es una tarjeta */
+main { background: none; border: 0; padding: 0; }
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+aside { position: sticky; top: 1rem; }
+
+/* Secciones dentro del artículo: separadas por una línea, sin tarjeta */
+article section {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Formulario ---------- */
+.field { display: flex; flex-direction: column; margin-bottom: 1rem; }
+.field label { font-weight: 600; font-size: .9rem; }
+
+input[type="text"], input[type="email"] {
+  margin-top: .3rem;
+  padding: .55rem .7rem;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #b9b2cc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+
+/* ---------- Resultado del formulario ---------- */
+#resultado:empty { display: none; }
+
+#resultado {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--plum-tint);
+  border-left: 4px solid var(--plum);
+  border-radius: 0 8px 8px 0;
+}
+#resultado h4 { margin-bottom: .5rem; color: var(--plum-dark); }
+#resultado dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+#resultado dt { font-weight: 600; }
+#resultado dd { margin: 0; overflow-wrap: anywhere; }
+/* ---------- Botones ---------- */
+.btn {
+  display: block;
+  width: 100%;
+  margin-bottom: .5rem;
+  padding: .6rem 1rem;
+  font: inherit;
+  font-size: .92rem;
+  text-align: left;
+  color: #fff;
+  background: var(--plum);
+  border: 1px solid var(--plum);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.btn:hover { background: var(--plum-dark); border-color: var(--plum-dark); }
+.btn:active { transform: translateY(1px); }
+
+.btn--danger { color: var(--danger); background: #fff; border-color: var(--danger); }
+.btn--danger:hover { color: #fff; background: var(--danger); border-color: var(--danger); }
+
+.btn--neutral { background: var(--neutral); border-color: var(--neutral); }
+.btn--neutral:hover { background: #2b3548; border-color: #2b3548; }
+
+.btn--ghost { color: var(--plum); background: #fff; border-color: var(--plum); }
+.btn--ghost:hover { color: #fff; background: var(--plum); }
+
+#contact-form .btn { width: auto; text-align: center; margin: 0; }
+
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+/* ---------- Panel de controles ---------- */
+.group { margin-top: 1.25rem; }
+.group:first-child { margin-top: 0; }
+.hint { margin: 0 0 .6rem; font-size: .85rem; color: var(--ink-soft); }
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+/* ---------- Clases que añade app.js (cada una cambia algo distinto) ---------- */
+.highlight { background: var(--mark); border-color: var(--mark-line); }
+.rounded   { border-radius: 40px; }
+.shadow    { box-shadow: 0 10px 30px rgba(31, 27, 45, .35); }
+
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 52rem) {
+  body { padding: 1rem; }
+  .demo-grid { grid-template-columns: 1fr; }
+  aside { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

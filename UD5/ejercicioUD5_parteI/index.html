@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="recaptcha-site-key" content="6LfB7hYuAAAAAO4u8o1dZaV94DFR7Ak2ggT2YnSL"> 
+    <title>Registro Jornadas</title>
+    <link rel="stylesheet" href="./css/loader.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Registro Jornadas</h2>
+        <form id="registroForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nombre y apellidos *</label>
+                    <input type="text" name="nombre" id="nombre" class='texto' required>
+                    <span id="errornombre" class="error"></span>
+                </div>
+                <div class="form-group">
+                    <label>Año Nacimiento *</label>
+                    <input type="text" name="nacimiento" id="nacimiento" class='texto' required>
+                    <span id="errornacimiento" class="error"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nivel de Estudios *</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="nivel" value="bajos" required> Bajos</label>
+                        <label><input type="radio" name="nivel" value="medios"> Medios</label>
+                        <label><input type="radio" name="nivel" value="altos"> Altos</label>
+                        <span id="errornivel" class="error"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Usuario *</label>
+                    <input type="text" name="usuario" id="usuario" class='texto' required>
+                    <span id="errorusuario" class="error"></span>
+                </div>
+            </div>
+
+          
+           <input type="hidden" id="recaptchaToken">
+            <p class="intentos">Número de intentos de envío: 0</p>
+
+            <div class="buttons">
+                <button class="btn-enviar" disabled>Enviar</button>
+                <button type="reset" class="btn-reset">Reestablecer</button>
+            </div>
+            <!-- Contenedor del spinner y texto -->
+            <div class="estado-envio">
+                <div class="loader"></div>
+                <div class="texto-estado">Enviando...</div>
+            </div>
+        </form>
+    </div>
+    <!-- enlace ficheros .js -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfB7hYuAAAAAO4u8o1dZaV94DFR7Ak2ggT2YnSL"></script>
+    <script src="./js/app.js" type="module"></script>
+    <noscript>El navegador no soporta JavaScript</noscript>
+</body>
+
+</html>

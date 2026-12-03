@@ -1,0 +1,90 @@
+//para añadir en el método insertAdjacentHTML = `<div class="marcador">
+       <div class="dato"><strong id="numAciertos">0</strong><small>de 5 barcos</small></div>
+       <div class="dato"><strong id="numFallos">0</strong><small>fallos</small></div>
+     </div>`
+
+
+/**
+ * @description Muestra un cuadro de diálogo propio (elemento dialog, sin librerías)
+ * @param {Object} opciones
+ * @param {string} opciones.titulo - título del mensaje
+ * @param {string} opciones.texto - texto del mensaje
+ * @param {string} opciones.confirmar - texto del botón de confirmar
+ * @param {string} opciones.cancelar - texto del botón de cancelar
+ * @returns {Promise<boolean>} true si el usuario confirma, false si cancela
+ */
+export const mostrarDialogo = ({ titulo, texto, confirmar, cancelar }) =>
+  // Devuelve una Promesa: se resolverá con true (confirmar) o false (cancelar)
+  // Esto permite usar la función con "await" y esperar la decisión del usuario
+  new Promise((resolve) => {
+    // Crea el elemento <dialog>, la etiqueta nativa de HTML para ventanas modales
+    const dialogo = document.createElement("dialog");
+    // Le añade la clase "modal" para poder darle estilos con CSS
+    dialogo.classList.add("modal");
+
+    // Crea el título del diálogo (<h2>)
+    const h2 = document.createElement("h2");
+    // Usa textContent (no innerHTML) para insertar el texto de forma segura, evitando inyección de HTML
+    h2.textContent = titulo;
+
+    // Crea el párrafo con el mensaje del diálogo
+    const p = document.createElement("p");
+    p.textContent = texto;
+
+    // Crea un contenedor <div> para agrupar los botones
+    const botones = document.createElement("div");
+    // Clase "botones" para maquetarlos con CSS (por ejemplo, con flex)
+    botones.classList.add("botones");
+
+    // Crea el botón de cancelar
+    const btnCancelar = document.createElement("button");
+    // type="button" evita que actúe como botón de envío si hubiera un formulario
+    btnCancelar.type = "button";
+    // Clase "secundario" para darle un aspecto menos destacado
+    btnCancelar.classList.add("secundario");
+    // Asigna el texto recibido por parámetro
+    btnCancelar.textContent = cancelar;
+
+    // Crea el botón de confirmar
+    const btnConfirmar = document.createElement("button");
+    btnConfirmar.type = "button";
+    btnConfirmar.textContent = confirmar;
+
+    // Añade ambos botones al contenedor (primero cancelar, luego confirmar)
+    botones.append(btnCancelar, btnConfirmar);
+    // Añade título, texto y botones dentro del <dialog>
+    dialogo.append(h2, p, botones);
+    // Inserta el <dialog> en el DOM (aún no se ve hasta abrirlo)
+    document.body.append(dialogo);
+
+    // Abre el diálogo en modo modal: bloquea la interacción con el resto de la página
+    // y muestra un fondo (::backdrop) detrás
+    dialogo.showModal();
+    // Da el foco al botón de confirmar para que el usuario pueda pulsar Enter directamente
+    btnConfirmar.focus();
+
+    // Al hacer clic en confirmar, cierra el diálogo y resuelve la promesa con true
+    btnConfirmar.addEventListener("click", () => cerrar(true));
+    // Al hacer clic en cancelar, cierra el diálogo y resuelve la promesa con false
+    btnCancelar.addEventListener("click", () => cerrar(false));
+    // Tecla Esc = cancelar
+    // El evento "cancel" se dispara de forma nativa cuando se pulsa Esc en un <dialog>
+    dialogo.addEventListener("cancel", (ev) => {
+      // Evita el cierre automático del navegador para controlarlo nosotros
+      ev.preventDefault();
+      // Cierra con el mismo resultado que el botón cancelar
+      cerrar(false);
+    });
+
+    // Función que centraliza el cierre; recibe el resultado (true o false)
+    // Nota: se declara con const después de usarse en los listeners, pero funciona
+    // porque los listeners se ejecutan más tarde, cuando "cerrar" ya está definida
+    const cerrar = (resultado) => {
+      // Cierra el diálogo (lo oculta y quita el modo modal)
+      dialogo.close();
+      // Elimina el <dialog> del DOM para no dejar elementos huérfanos acumulándose
+      dialogo.remove();
+      // Resuelve la promesa con el resultado: true si confirmó, false si canceló
+      resolve(resultado);
+    };
+  });

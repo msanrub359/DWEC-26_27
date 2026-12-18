@@ -1,0 +1,121 @@
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f4f4f4;
+}
+
+#origen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    min-height: 150px;
+    border: 2px solid gray;
+    border-radius: 8px;
+    background-color: white;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+.contenedor {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+:is(#ampliacion2, #ampliacion3, #ampliacion4) .origen > .caja + .caja {
+    margin-top: 16px;
+}
+
+.caja {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    border-radius: 5px;
+    cursor: grab;
+}
+
+.caja.azul {
+    background-color: steelblue;
+}
+
+.caja.roja {
+    background-color: indianred;
+}
+
+.caja.verde {
+    background-color: seagreen;
+}
+
+.destino {
+    width: 200px;
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    border: 3px dashed;
+    border-radius: 8px;
+    background-color: white;
+    transition: background-color 0.2s ease;
+}
+
+.destino.azul {
+    border-color: steelblue;
+}
+
+.destino.roja {
+    border-color: indianred;
+}
+
+.destino.verde {
+    border-color: seagreen;
+}
+
+.destino.recibiendo.azul {
+    background-color: rgba(70, 130, 180, 0.2);
+}
+
+.destino.recibiendo.roja {
+    background-color: rgba(205, 92, 92, 0.2);
+}
+
+.destino.recibiendo.verde {
+    background-color: rgba(46, 139, 87, 0.2);
+}
+
+.destino.no-corresponde,
+.destino.erroneo {
+    border-color: #6c757d;
+    background-color: rgba(108, 117, 125, 0.2);
+}
+
+#contador {
+    font-weight: bold;
+}
+
+#mensaje {
+    min-height: 20px;
+    font-weight: bold;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #555;
+}

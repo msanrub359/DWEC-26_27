@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Drag & Drop</title>
+
+    <link rel="stylesheet" href="../../assets/librerias/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+
+    
+</head>
+<body>
+
+    <h1>Ejercicios de Drag & Drop</h1>
+
+    <!-- Pestañas -->
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab"
+                data-bs-target="#principal">
+                Principal
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#ampliacion1">
+                Ampliación 1
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#ampliacion2">
+                Ampliación 2
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#ampliacion3">
+                Ampliación 3
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab"
+                data-bs-target="#ampliacion4">
+                Ampliación 4
+            </button>
+        </li>
+    </ul>
+
+    <!-- Contenido de las pestañas -->
+    <div class="tab-content">
+
+        <!-- EJERCICIO PRINCIPAL -->
+        <section class="tab-pane active" id="principal">
+
+            <h2>Arrastrar un cuadrado</h2>
+
+            <p>Arrastra el cuadrado hasta la zona de destino.</p>
+
+            <div class="origen">
+                <div id="caja0" class="caja azul">
+                    Arrástrame
+                </div>
+            </div>
+
+            <div class="contenedor">
+                <div id="destino0" class="destino"></div>
+            </div>
+
+        </section>
+
+        <!-- AMPLIACIÓN 1 -->
+        <section class="tab-pane" id="ampliacion1">
+
+            <h2>Dos zonas de destino</h2>
+
+            <p>Arrastra el cuadrado a cualquiera de los destinos.</p>
+
+            <div class="origen">
+                <div id="caja1" class="caja azul">
+                    Arrástrame
+                </div>
+            </div>
+
+            <div class="contenedor">
+                <div id="destino1a" class="destino"></div>
+                <div id="destino1b" class="destino"></div>
+            </div>
+
+        </section>
+
+        <!-- AMPLIACIÓN 2 -->
+        <section class="tab-pane" id="ampliacion2">
+
+            <h2>Tres cuadrados</h2>
+
+            <p>Arrastra los tres cuadrados a la zona de destino.</p>
+
+            <div class="origen">
+                <div id="caja2a" class="caja azul">
+                    Azul
+                </div>
+                <div id="caja2b" class="caja roja" >
+                    Roja
+                </div>
+                <div id="caja2c" class="caja verde">
+                    Verde
+                </div>
+            </div>
+
+            <div class="contenedor">
+                <div id="destino2" class="destino grande"></div>
+            </div>
+
+        </section>
+
+        <!-- AMPLIACIÓN 3 -->
+        <section class="tab-pane" id="ampliacion3">
+
+            <h2>Clasificación por colores</h2>
+
+            <p>Arrastra cada cuadrado al destino de su mismo color.</p>
+
+            <div class="origen">
+                <div id="caja3a" class="caja azul">
+                    Azul
+                </div>
+                <div id="caja3b" class="caja roja">
+                    Roja
+                </div>
+                <div id="caja3c" class="caja verde">
+                    Verde
+                </div>
+            </div>
+
+            <div class="contenedor">
+                <div id="destino3a" class="destino azul"></div>
+                <div id="destino3b" class="destino roja"></div>
+                <div id="destino3c" class="destino verde"></div>
+            </div>
+
+            <p id="mensaje3"></p>
+
+        </section>
+
+        <!-- AMPLIACIÓN 4 -->
+        <section class="tab-pane" id="ampliacion4">
+
+            <h2>Contador y reinicio</h2>
+
+            <p>Arrastra los cuadrados y actualiza el contador.</p>
+
+            <div id="origen4" class="origen">
+                <div id="caja4a" class="caja azul" draggable="true">
+                    Azul
+                </div>
+                <div id="caja4b" class="caja roja" draggable="true">
+                    Roja
+                </div>
+                <div id="caja4c" class="caja verde" draggable="true">
+                    Verde
+                </div>
+            </div>
+
+            <div class="contenedor">
+                <div id="destino4" class="destino grande"></div>
+            </div>
+
+            <p>Cajas desplazadas: <span id="contador">0</span></p>
+
+            <button id="reiniciar" class="btn btn-dark">
+                Reiniciar
+            </button>
+
+            <p id="mensaje4"></p>
+
+        </section>
+
+    </div>
+
+</body>
+<script src="../../assets/librerias/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js" defer></script>
+<script type="module" src="./js/app.js"></script>
+</html>

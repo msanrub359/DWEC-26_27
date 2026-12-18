@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Musical - Ejercicio DOM Traversing</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Galería Musical Interactiva</h1>
+            <p>Ejercicio de DOM Traversing</p>
+        </header>
+        
+               
+        <div class="gallery" id="gallery">
+            <div class="album" data-genre="rock">
+                <div class="album-cover">🎸</div>
+                <div class="album-info">
+                    <div class="album-title">Thunder Road</div>
+                    <div class="artist-name">The Rockers</div>
+                    <div class="release-year">2020</div>
+                    <span class="genre-tag">Rock</span>
+                    <ul class="track-list">
+                        <li>1. Highway Dreams</li>
+                        <li>2. Electric Soul</li>
+                        <li>3. Midnight Thunder</li>
+                    </ul>
+                    <button class="btn-action btn-prev">Ver Anterior</button>
+                    <button class="btn-action btn-next">Ver Siguiente</button>
+                    <button class="btn-action btn-artist">Info del Artista</button>
+                    <button class="btn-action btn-gener">Mismo Género</button>
+                    <button class="btn-action btn-contar">Contar Canciones</button>
+                </div>
+            </div>
+            
+            <div class="album" data-genre="pop">
+                <div class="album-cover">🎤</div>
+                <div class="album-info">
+                    <div class="album-title">Starlight Dreams</div>
+                    <div class="artist-name">Luna Nova</div>
+                    <div class="release-year">2021</div>
+                    <span class="genre-tag">Pop</span>
+                    <ul class="track-list">
+                        <li>1. Shimmer</li>
+                        <li>2. Dancing Lights</li>
+                        <li>3. Forever Young</li>
+                        <li>4. Crystal Sky</li>
+                    </ul>
+                    <button class="btn-action btn-prev">Ver Anterior</button>
+                    <button class="btn-action btn-next">Ver Siguiente</button>
+                    <button class="btn-action btn-artist">Info del Artista</button>
+                    <button class="btn-action btn-gener">Mismo Género</button>
+                    <button class="btn-action btn-contar">Contar Canciones</button>
+                </div>
+            </div>
+            
+            <div class="album" data-genre="jazz">
+                <div class="album-cover">🎷</div>
+                <div class="album-info">
+                    <div class="album-title">Smooth Nights</div>
+                    <div class="artist-name">The Blue Notes</div>
+                    <div class="release-year">2019</div>
+                    <span class="genre-tag">Jazz</span>
+                    <ul class="track-list">
+                        <li>1. Velvet Moon</li>
+                        <li>2. City Serenade</li>
+                        <li>3. Blue Harmony</li>
+                        <li>4. Midnight Jazz</li>
+                        <li>5. Sweet Melody</li>
+                    </ul>
+                    <button class="btn-action btn-prev">Ver Anterior</button>
+                    <button class="btn-action btn-next">Ver Siguiente</button>
+                    <button class="btn-action btn-artist">Info del Artista</button>
+                    <button class="btn-action btn-gener">Mismo Género</button>
+                    <button class="btn-action btn-contar">Contar Canciones</button>
+                </div>
+            </div>
+            
+            <div class="album" data-genre="rock">
+                <div class="album-cover">🎵</div>
+                <div class="album-info">
+                    <div class="album-title">Urban Legends</div>
+                    <div class="artist-name">Street Band</div>
+                    <div class="release-year">2022</div>
+                    <span class="genre-tag">Rock</span>
+                    <ul class="track-list">
+                        <li>1. City Lights</li>
+                        <li>2. Revolution</li>
+                        <li>3. Wild Hearts</li>
+                        <li>4. Echo</li>
+                    </ul>
+                    <button class="btn-action btn-prev">Ver Anterior</button>
+                    <button class="btn-action btn-next">Ver Siguiente</button>
+                    <button class="btn-action btn-artist">Info del Artista</button>
+                    <button class="btn-action btn-gener">Mismo Género</button>
+                    <button class="btn-action btn-contar">Contar Canciones</button>
+                </div>
+            </div>
+            
+            <div class="album" data-genre="pop">
+                <div class="album-cover">💫</div>
+                <div class="album-info">
+                    <div class="album-title">Neon Nights</div>
+                    <div class="artist-name">Synth Wave</div>
+                    <div class="release-year">2023</div>
+                    <span class="genre-tag">Pop</span>
+                    <ul class="track-list">
+                        <li>1. Electric Love</li>
+                        <li>2. Pulse</li>
+                        <li>3. Afterglow</li>
+                    </ul>
+                    <button class="btn-action btn-prev">Ver Anterior</button>
+                    <button class="btn-action btn-next">Ver Siguiente</button>
+                    <button class="btn-action btn-artist">Info del Artista</button>
+                    <button class="btn-action btn-gener">Mismo Género</button>
+                    <button class="btn-action btn-contar">Contar Canciones</button>
+                </div>
+            </div>
+            
+            <div class="album" data-genre="jazz">
+                <div class="album-cover">🎹</div>
+                <div class="album-info">
+                    <div class="album-title">Piano Stories</div>
+                    <div class="artist-name">Jazz Masters</div>
+                    <div class="release-year">2021</div>
+                    <span class="genre-tag">Jazz</span>
+                    <ul class="track-list">
+                        <li>1. Autumn Breeze</li>
+                        <li>2. Silent Prayer</li>
+                        <li>3. Memories</li>
+                        <li>4. Dawn</li>
+                    </ul>
+                    <button class="btn-action btn-prev">Ver Anterior</button>
+                    <button class="btn-action btn-next">Ver Siguiente</button>
+                    <button class="btn-action btn-artist">Info del Artista</button>
+                    <button class="btn-action btn-gener">Mismo Género</button>
+                    <button class="btn-action btn-contar">Contar Canciones</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-panel">
+            <h3> Panel de Resultados</h3>
+            <div id="statusMessages">
+                <p style="color: #666;">Haz clic en los botones para probar tus funciones...</p>
+            </div>
+            
+        </div>
+    </div>
+    <script src="./js/app.js"></script>           
+</body>
+</html> 
